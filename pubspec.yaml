@@ -36,6 +36,9 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_bloc: ^9.1.2
   equatable: ^3.0.0
+  dio: ^5.11.1
+  cached_network_image: ^3.4.1
+  google_fonts: ^6.3.2
 
 dev_dependencies:
   flutter_test:
