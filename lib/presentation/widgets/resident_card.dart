@@ -1,10 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
-import '../../data/models/character_model.dart';
+import '../../domain/entities/character.dart';
 
 class ResidentCard extends StatelessWidget {
-  final CharacterModel character;
+  final Character character;
   final VoidCallback onTap;
 
   const ResidentCard({
@@ -13,16 +13,7 @@ class ResidentCard extends StatelessWidget {
     required this.onTap,
   });
 
-  Color get _statusColor {
-    switch (character.status.toLowerCase()) {
-      case 'alive':
-        return AppTheme.portalGreen;
-      case 'dead':
-        return AppTheme.dangerRed;
-      default:
-        return Colors.amber;
-    }
-  }
+  Color get _statusColor => AppTheme.statusColor(character.status);
 
   @override
   Widget build(BuildContext context) {

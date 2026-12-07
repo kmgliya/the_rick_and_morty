@@ -10,6 +10,18 @@ class AppTheme {
   static const Color textPrimary = Color(0xFFF0F6FC);
   static const Color textSecondary = Color(0xFF8B949E);
 
+  /// Цвет по статусу персонажа (используется в карточке и в досье)
+  static Color statusColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'alive':
+        return portalGreen;
+      case 'dead':
+        return dangerRed;
+      default:
+        return Colors.amber;
+    }
+  }
+
   static ThemeData get darkTheme {
     return ThemeData(
       brightness: Brightness.dark,

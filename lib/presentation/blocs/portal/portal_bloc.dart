@@ -1,12 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../data/models/location_model.dart';
+import '../../../core/error/failures.dart';
+import '../../../domain/entities/location.dart';
 import '../../../domain/repositories/portal_repository.dart';
 import 'portal_event.dart';
 import 'portal_state.dart';
 
 class PortalBloc extends Bloc<PortalEvent, PortalState> {
   final PortalRepository repository;
-  final List<LocationModel> _history = [];
+  final List<Location> _history = [];
 
   PortalBloc({required this.repository}) : super(const PortalInitialState()) {
     on<OpenRandomPortalEvent>(_onOpenRandomPortal);
@@ -20,7 +21,7 @@ class PortalBloc extends Bloc<PortalEvent, PortalState> {
     try {
       final result = await repository.jumpToRandomLocation();
 
-      // Сохраняем локацию в журнал прыжков (в начало списка)
+      // Журнал прыжков (новые в начале)
       _history.insert(0, result.location);
 
       emit(
@@ -30,12 +31,12 @@ class PortalBloc extends Bloc<PortalEvent, PortalState> {
           jumpHistory: List.unmodifiable(_history),
         ),
       );
-    } catch (e) {
-      emit(
-        PortalErrorState(
-          'Реальная ошибка:$e ',
-        ),
-      );
+    } on Failure catch (failure) {
+      emit(PortalErrorState(failure.message));
+    } catch (_) {
+      emit(const PortalErrorState(
+        'Неизвестный сбой портальной пушки. Повторить калибровку.',
+      ));
     }
   }
 }

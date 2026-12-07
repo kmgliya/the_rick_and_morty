@@ -7,6 +7,8 @@ import '../blocs/portal/portal_event.dart';
 import '../blocs/portal/portal_state.dart';
 import '../widgets/portal_vortex.dart';
 import '../widgets/resident_card.dart';
+import '../widgets/dossier_sheet.dart';
+import 'scanner_screen.dart';
 
 class PortalScreen extends StatelessWidget {
   const PortalScreen({super.key});
@@ -28,6 +30,13 @@ class PortalScreen extends StatelessWidget {
             fontWeight: FontWeight.bold,
           ),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Поиск двойников',
+            icon: const Icon(Icons.radar, color: AppTheme.portalGreen),
+            onPressed: () => Navigator.of(context).push(ScannerScreen.route()),
+          ),
+        ],
       ),
       body: BlocBuilder<PortalBloc, PortalState>(
         builder: (context, state) {
@@ -179,15 +188,7 @@ class PortalScreen extends StatelessWidget {
                 final resident = state.residents[index];
                 return ResidentCard(
                   character: resident,
-                  onTap: () {
-                    // В Спринте 4 здесь откроется шторка Досье с эпизодами!
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text('Сканирование: ${resident.name}...'),
-                        duration: const Duration(seconds: 1),
-                      ),
-                    );
-                  },
+                  onTap: () => DossierSheet.show(context, resident),
                 );
               },
             ),

@@ -1,11 +1,12 @@
-import '../../data/models/character_model.dart';
-import '../../data/models/episode_model.dart';
-import '../../data/models/location_model.dart';
+import '../entities/character.dart';
+import '../entities/character_page.dart';
+import '../entities/episode.dart';
+import '../entities/location.dart';
 
-/// Результат прыжка портальной пушки: сама локация + список её жителей
+/// Результат прыжка портальной пушки: локация + её жители
 class PortalJumpResult {
-  final LocationModel location;
-  final List<CharacterModel> residents;
+  final Location location;
+  final List<Character> residents;
 
   const PortalJumpResult({
     required this.location,
@@ -14,10 +15,16 @@ class PortalJumpResult {
 }
 
 abstract class PortalRepository {
-  /// Прыгнуть в случайное измерение и сразу загрузить всех его жителей
+  /// Прыгнуть в случайное измерение и загрузить всех его жителей
   Future<PortalJumpResult> jumpToRandomLocation();
 
-  /// Загрузить список эпизодов для досье персонажа
-  Future<List<EpisodeModel>> getEpisodesForCharacter(List<int> episodeIds);
-}
+  /// Загрузить эпизоды для досье персонажа
+  Future<List<Episode>> getEpisodesByIds(List<int> episodeIds);
 
+  /// Поиск двойников по имени и статусу (с постраничной загрузкой)
+  Future<CharacterPage> searchCharacters({
+    String? name,
+    String? status,
+    int page = 1,
+  });
+}

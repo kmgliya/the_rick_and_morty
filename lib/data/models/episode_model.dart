@@ -1,16 +1,11 @@
-import 'package:equatable/equatable.dart';
+import '../../domain/entities/episode.dart';
 
-class EpisodeModel extends Equatable {
-  final int id;
-  final String name;
-  final String airDate;
-  final String episodeCode; // Например, "S01E01"
-
+class EpisodeModel extends Episode {
   const EpisodeModel({
-    required this.id,
-    required this.name,
-    required this.airDate,
-    required this.episodeCode,
+    required super.id,
+    required super.name,
+    required super.airDate,
+    required super.episodeCode,
   });
 
   factory EpisodeModel.fromJson(Map<String, dynamic> json) {
@@ -21,7 +16,4 @@ class EpisodeModel extends Equatable {
       episodeCode: json['episode'] as String? ?? '',
     );
   }
-
-  @override
-  List<Object?> get props => [id, name, airDate, episodeCode];
 }

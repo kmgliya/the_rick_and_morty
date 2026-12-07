@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import '../../../data/models/character_model.dart';
-import '../../../data/models/location_model.dart';
+import '../../../domain/entities/character.dart';
+import '../../../domain/entities/location.dart';
 
 abstract class PortalState extends Equatable {
   const PortalState();
@@ -9,21 +9,21 @@ abstract class PortalState extends Equatable {
   List<Object?> get props => [];
 }
 
-/// Начальное состояние (пушка заряжена и ждёт выстрела)
+/// Пушка заряжена и ждёт выстрела
 class PortalInitialState extends PortalState {
   const PortalInitialState();
 }
 
-/// Портал открывается (идёт загрузка локации и жителей)
+/// Портал открывается (идёт загрузка)
 class PortalOpeningState extends PortalState {
   const PortalOpeningState();
 }
 
-/// Портал открыт! Показываем локацию, жителей и историю прыжков
+/// Портал открыт: локация, жители и история прыжков
 class PortalOpenedState extends PortalState {
-  final LocationModel location;
-  final List<CharacterModel> residents;
-  final List<LocationModel> jumpHistory;
+  final Location location;
+  final List<Character> residents;
+  final List<Location> jumpHistory;
 
   const PortalOpenedState({
     required this.location,

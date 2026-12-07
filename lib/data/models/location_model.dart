@@ -1,18 +1,13 @@
-import 'package:equatable/equatable.dart';
+import '../../core/utils/url_parser.dart';
+import '../../domain/entities/location.dart';
 
-class LocationModel extends Equatable {
-  final int id;
-  final String name;
-  final String type;
-  final String dimension;
-  final List<String> residents;
-
+class LocationModel extends Location {
   const LocationModel({
-    required this.id,
-    required this.name,
-    required this.type,
-    required this.dimension,
-    required this.residents,
+    required super.id,
+    required super.name,
+    required super.type,
+    required super.dimension,
+    required super.residentIds,
   });
 
   factory LocationModel.fromJson(Map<String, dynamic> json) {
@@ -21,21 +16,7 @@ class LocationModel extends Equatable {
       name: json['name'] as String? ?? 'Unknown',
       type: json['type'] as String? ?? 'Unknown',
       dimension: json['dimension'] as String? ?? 'Unknown',
-      residents: (json['residents'] as List<dynamic>?)
-          ?.map((e) => e.toString())
-          .toList() ??
-          [],
+      residentIds: extractIds(json['residents'] as List<dynamic>?),
     );
   }
-
-  /// Вытаскиваем числовые ID жителей из ссылок (например, ".../character/8" -> 8)
-  List<int> get residentIds {
-    return residents
-        .map((url) => int.tryParse(url.split('/').last))
-        .whereType<int>()
-        .toList();
-  }
-
-  @override
-  List<Object?> get props => [id, name, type, dimension, residents];
 }
