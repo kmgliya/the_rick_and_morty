@@ -9,6 +9,14 @@
 - **Сканер двойников:** поиск персонажей по имени и статусу, счётчик найденных, подгрузка страниц при прокрутке.
 - Обработка ошибок: нет сети, ничего не найдено, сбой сервера.
 
+## Скриншоты
+
+<p align="center">
+  <img src="screenshots/portal.png" width="250" alt="Главный экран"/>
+  <img src="screenshots/dossier.png" width="250" alt="Досье персонажа"/>
+  <img src="screenshots/scanner.png" width="250" alt="Поиск двойников"/>
+</p>
+
 ## Стек
 
 - Flutter, Dart
