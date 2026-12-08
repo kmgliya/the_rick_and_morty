@@ -1,16 +1,46 @@
-# the_rick_and_morty
+# Portal Gun Explorer
 
-A new Flutter project.
+Мобильное приложение на Flutter по мотивам мультсериала «Рик и Морти». Данные берутся из открытого API [Rick and Morty API](https://rickandmortyapi.com/documentation) через GET-запросы.
 
-## Getting Started
+## Возможности
 
-This project is a starting point for a Flutter application.
+- **Портал:** прыжок в случайное измерение и список его жителей.
+- **Досье:** по нажатию на персонажа открывается шторка с данными и сериями, в которых он появлялся.
+- **Сканер двойников:** поиск персонажей по имени и статусу, счётчик найденных, подгрузка страниц при прокрутке.
+- Обработка ошибок: нет сети, ничего не найдено, сбой сервера.
 
-A few resources to get you started if this is your first Flutter project:
+## Стек
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- Flutter, Dart
+- `flutter_bloc`, `equatable`: управление состоянием
+- `dio`: HTTP-запросы
+- `cached_network_image`: кэширование картинок
+- `google_fonts`: шрифты
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Архитектура
+
+Clean Architecture + BLoC:
+
+```
+lib/
+├── core/            константы, тема, ошибки, утилиты
+├── data/            Dio-клиент, модели (fromJson), реализация репозитория
+├── domain/          сущности и интерфейс репозитория
+└── presentation/    BLoC, экраны, виджеты
+```
+
+## Используемые запросы
+
+| Функция           | Запрос                                |
+|-------------------|---------------------------------------|
+| Локация           | `GET /location/{id}`                  |
+| Жители локации    | `GET /character/{id1,id2,...}`        |
+| Эпизоды персонажа | `GET /episode/{id1,id2,...}`          |
+| Поиск двойников   | `GET /character/?name=&status=&page=` |
+
+## Запуск
+
+```
+flutter pub get
+flutter run
+```
