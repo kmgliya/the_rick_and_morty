@@ -4,7 +4,7 @@ class Episode extends Equatable {
   final int id;
   final String name;
   final String airDate;
-  final String episodeCode; // например, "S01E01"
+  final String episodeCode;
 
   const Episode({
     required this.id,

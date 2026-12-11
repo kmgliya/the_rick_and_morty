@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 class Character extends Equatable {
   final int id;
   final String name;
-  final String status; // 'Alive', 'Dead' или 'unknown'
+  final String status;
   final String species;
   final String gender;
   final String originName;

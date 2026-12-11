@@ -25,7 +25,6 @@ class RickAndMortyPortalApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // RepositoryProvider даёт репозиторий всему приложению (в т.ч. шторке досье)
     return RepositoryProvider<PortalRepository>.value(
       value: portalRepository,
       child: BlocProvider(

@@ -51,7 +51,6 @@ class PortalRepositoryImpl implements PortalRepository {
         status: status,
       );
     } on DioException catch (e) {
-      // 404 здесь означает «никого не нашли», а не ошибку
       if (e.response?.statusCode == 404) return CharacterPage.empty;
       throw _mapError(e);
     } catch (e) {
@@ -59,7 +58,6 @@ class PortalRepositoryImpl implements PortalRepository {
     }
   }
 
-  /// Превращаем технические ошибки Dio в понятные Failure
   Failure _mapError(Object error) {
     if (error is Failure) return error;
     if (error is DioException) {

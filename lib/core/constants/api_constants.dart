@@ -4,7 +4,7 @@ class ApiConstants {
   static const String locationEndpoint = '/location';
   static const String episodeEndpoint = '/episode';
 
-  // Всего в базе Rick and Morty API (по документации)
+  // Всего в базе Rick and Morty APIшке
   static const int totalLocations = 126;
   static const int totalCharacters = 826;
 }

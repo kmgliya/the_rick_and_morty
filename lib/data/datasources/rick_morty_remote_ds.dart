@@ -5,7 +5,6 @@ import '../models/episode_model.dart';
 import '../models/location_model.dart';
 import '../../domain/entities/character_page.dart';
 
-
 class RickMortyRemoteDataSource {
   final Dio _dio;
 
@@ -19,19 +18,17 @@ class RickMortyRemoteDataSource {
         ),
       );
 
-  /// 1. Получить одну локацию по ID (для прыжка портальной пушки)
   Future<LocationModel> getLocationById(int id) async {
     final response = await _dio.get('${ApiConstants.locationEndpoint}/$id');
     return LocationModel.fromJson(response.data as Map<String, dynamic>);
   }
 
-  /// 2. Получить список персонажей по списку ID (GET /character/1,2,3)
   Future<List<CharacterModel>> getCharactersByIds(List<int> ids) async {
     if (ids.isEmpty) return [];
     final response = await _dio.get(
       '${ApiConstants.characterEndpoint}/${ids.join(',')}',
     );
-    // Если передан 1 ID, API вернёт Map, а не List — приводим к списку
+
     final List<dynamic> list =
     response.data is List ? response.data : [response.data];
     return list
@@ -39,7 +36,6 @@ class RickMortyRemoteDataSource {
         .toList();
   }
 
-  /// 3. Получить список эпизодов по списку ID (GET /episode/10,28)
   Future<List<EpisodeModel>> getEpisodesByIds(List<int> ids) async {
     if (ids.isEmpty) return [];
     final response = await _dio.get(
@@ -52,8 +48,6 @@ class RickMortyRemoteDataSource {
         .toList();
   }
 
-  /// 4. Поиск персонажей с пагинацией и фильтрами (для Радара двойников)
-  /// 4. Поиск персонажей с пагинацией и фильтрами (для Радара двойников)
   Future<CharacterPage> searchCharacters({
     int page = 1,
     String? name,

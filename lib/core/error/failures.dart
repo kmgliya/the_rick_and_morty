@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 
-/// Базовая ошибка приложения. Её понимают BLoC и UI, а Dio они не знают.
 abstract class Failure extends Equatable implements Exception {
   final String message;
   const Failure(this.message);
